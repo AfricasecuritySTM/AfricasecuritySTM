@@ -31,6 +31,6 @@ Projects · Development · Technical Research · Investment · Procurement
 
 | **01 · PROJECT REGISTER** | **02 · DEVELOPMENT STATUS** | **03 · TECHNICAL RESEARCH** | **04 · INVESTMENT PLAN** | **05 · PROCUREMENT & COST** |
 |---|---|---|---|---|
-| **Docker Project** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
+| **Stock Guard pro** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
 | **Studio Content Box** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
 | **Auto Speed Monitoring System PLUS** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
