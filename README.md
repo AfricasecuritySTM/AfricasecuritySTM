@@ -1,3 +1,14 @@
+<h1 align="center">AfricasecuritySTM</h1>
+
+<h3 align="center">
+Research-Driven Embedded Systems Developer |
+IoT Systems Engineering | Technical Documentation
+</h3>
+
+<p align="center">
+  ⚙️ The most productive outcome of my research is the
+  embedded systems developer I'm becoming.
+</p>
 
 <h2 align="center">⚙️ SSI OPERATIONAL PORTFOLIO</h2>
 
