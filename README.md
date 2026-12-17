@@ -24,5 +24,13 @@ Our goal is to upgrade security operations through intelligent technologies, red
 
 **Our direction:** Build security systems that make properties, assets and business operations more observable, traceable and responsive.
 
-<h2 align="center">⚙️ SSI OPERATIONAL PORTFOLIO</h2>
+## ⚙️ SSI ENGINEERING DASHBOARD
 
+**Smart Sentinel Infrastructure**  
+Projects · Development · Technical Research · Investment · Procurement
+
+| **01 · PROJECT REGISTER** | **02 · DEVELOPMENT STATUS** | **03 · TECHNICAL RESEARCH** | **04 · INVESTMENT PLAN** | **05 · PROCUREMENT & COST** |
+|---|---|---|---|---|
+| **Docker Project** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
+| **Studio Content Box** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
+| **Auto Speed Monitoring System PLUS** | Selected for exploration. Development not yet started. | Research findings not yet recorded. | Technical requirements and estimated costs to be established. | Project-specific acquisitions and costs not yet recorded. |
