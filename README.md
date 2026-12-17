@@ -24,6 +24,39 @@ Our goal is to upgrade security operations through intelligent technologies, red
 
 **Our direction:** Build security systems that make properties, assets and business operations more observable, traceable and responsive.
 
+
+<section class="project-card">
+
+  <h2>Stock-GuardPro</h2>
+
+  <p>
+    Intelligent shelf monitoring and inventory movement records.
+  </p>
+
+  <h3>Development Status</h3>
+  <p>Initial hardware components identified.</p>
+  <p>Current activity: Electrical and power-system research.</p>
+
+  <h3>Identified Hardware</h3>
+  <ul>
+    <li>4 × Half-bridge load cells</li>
+    <li>1 × ESP32 development board</li>
+    <li>1 × HX711 amplifier</li>
+  </ul>
+
+  <h3>Ongoing Investigation</h3>
+  <ul>
+    <li>Electrical configuration and interfacing</li>
+    <li>Power and energy requirements</li>
+    <li>Additional component identification</li>
+  </ul>
+
+  <h3>Investment & Procurement</h3>
+  <p>Component pricing and acquisition records pending.</p>
+
+</section>
+
+
 ## ⚙️ SSI ENGINEERING DASHBOARD
 
 **Smart Sentinel Infrastructure**  
