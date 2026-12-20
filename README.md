@@ -26,6 +26,19 @@ Our goal is to upgrade security operations through intelligent technologies, red
 
 ## ⚙️ SSI ENGINEERING DASHBOARD
 
+---
+
+## ⚙️ SSI Implementation Dashboard
+
+Explore the engineering activities, registered projects, development progress, resource requirements and documentation roadmap of Smart Sentinel Infrastructure.
+
+<p align="center">
+  <a href="https://africasecuritystm.github.io/AfricasecuritySTM/">
+    <strong>🚀 OPEN SSI IMPLEMENTATION DASHBOARD</strong>
+  </a>
+</p>
+
+
 **Smart Sentinel Infrastructure**  
 Projects · Development · Technical Research · Investment · Procurement
 
