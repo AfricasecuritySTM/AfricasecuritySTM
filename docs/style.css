@@ -1,1 +1,40 @@
+.document-link-status { flex: 0 0 auto; color: var(--muted-soft); font-size: 8px; font-weight: 650; }
+.document-link .external-mark { color: var(--blue); font-size: 11px; }
+.links-note { margin: 7px 1px 0; color: var(--muted-soft); font-size: 8px; }
+
+.site-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 20px; border-top: 1px solid var(--line); color: var(--muted-soft); font-size: 8px; }
+
+@media (max-width: 620px) {
+  .header-inner { min-height: 72px; width: min(100% - 24px, 820px); gap: 10px; }
+  .brand-box { min-width: 88px; min-height: 52px; padding: 6px 8px; }
+  .brand-mark { font-size: 19px; }
+  .brand-name { max-width: 112px; font-size: 7px; }
+  .header-project-nav { flex: 1; justify-content: flex-end; align-items: flex-start; flex-direction: column; gap: 3px; }
+  .header-project-nav label { font-size: 7px; }
+  .header-project-nav select { width: 100%; min-width: 0; max-width: 100%; padding: 8px 8px; font-size: 9px; }
+  .page-shell { width: min(100% - 24px, 820px); }
+  .intro-section { padding-top: 19px; }
+  .portfolio-summary { gap: 5px; }
+  .summary-item { padding: 5px 7px; }
+  .summary-item span { font-size: 8px; }
+  .summary-item strong { font-size: 9px; }
+  .sequence-line { gap: 5px; }
+  .sequence-line span { font-size: 8px; }
+  .project-shell { padding: 13px 12px 14px; border-radius: 12px; }
+  .gallery-frame { min-height: 116px; padding: 6px; }
+  .gallery-empty { min-height: 116px; }
+  .empty-visual { min-height: 116px; padding: 12px; }
+  .gallery-slot { aspect-ratio: 16 / 9; }
+  .gallery-slot-caption { font-size: 8px; }
+  .gallery-control { width: 23px; height: 23px; font-size: 17px; }
+  .gallery-prev { left: 8px; }
+  .gallery-next { right: 8px; }
+  .bom-table th, .bom-table td { padding: 7px 6px; font-size: 8px; }
+  .bom-table th { font-size: 7px; }
+  .site-footer { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 
