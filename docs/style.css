@@ -1,8 +1,4 @@
-.document-link-status { flex: 0 0 auto; color: var(--muted-soft); font-size: 8px; font-weight: 650; }
-.document-link .external-mark { color: var(--blue); font-size: 11px; }
-.links-note { margin: 7px 1px 0; color: var(--muted-soft); font-size: 8px; }
 
-.site-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 20px; border-top: 1px solid var(--line); color: var(--muted-soft); font-size: 8px; }
 
 @media (max-width: 620px) {
   .header-inner { min-height: 72px; width: min(100% - 24px, 820px); gap: 10px; }
@@ -37,4 +33,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+
 
