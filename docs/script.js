@@ -31,19 +31,19 @@ const PROJECTS = [
   media: [],
   components: [
     {
-      name: "Half-bridge load-cell sensor",
+      name: "Load-Cell",
       quantity: 4,
       orderedQuantity: 1,
       unitPrice: 2500
     },
     {
-      name: "ESP32 development board",
+      name: "ESP32",
       quantity: 1,
       orderedQuantity: 0,
       unitPrice: null
     },
     {
-      name: "HX711 amplifier module",
+      name: "HX711",
       quantity: 1,
       orderedQuantity: 1,
       unitPrice: null
