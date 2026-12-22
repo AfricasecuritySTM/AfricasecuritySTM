@@ -20,23 +20,38 @@ const DOCUMENT_SECTIONS = [
 // CONFIG: add exact GitHub repository URLs only after confirming each destination.
 const PROJECTS = [
   {
-    id: "stock-guardpro",
-    code: "SSI / PROJECT 01",
-    name: "Stock-GuardPro",
-    status: "Active planning",
-    statusType: "active",
-    description: "Intelligent shelf monitoring and inventory awareness.",
-    repositoryUrl: "",
-    media: [],
-    components: [
-      { name: "Half-bridge load cell", quantity: 4, unitPrice: null },
-      { name: "ESP32 development board", quantity: 1, unitPrice: null },
-      { name: "HX711 amplifier", quantity: 1, unitPrice: null }
-    ],
-    resourceNote: "Identified components are not confirmed purchases. Electrical configuration and additional requirements remain under review.",
-    // Financial values are deliberately empty until actual supplier prices or purchases are supplied.
-    actualExpenditure: null
-  },
+  id: "stock-guardpro",
+  code: "SSI / PROJECT 01",
+  name: "Stock-GuardPro",
+  status: "Active planning",
+  statusType: "active",
+  description: "Weight-based shelf monitoring and inventory awareness.",
+  repositoryUrl: "https://github.com/AfricasecuritySTM/Stock-GuardPro",
+  documentsReady: false,
+  media: [],
+  components: [
+    {
+      name: "Half-bridge load-cell sensor",
+      quantity: 4,
+      orderedQuantity: 1,
+      unitPrice: 2500
+    },
+    {
+      name: "ESP32 development board",
+      quantity: 1,
+      orderedQuantity: 0,
+      unitPrice: null
+    },
+    {
+      name: "HX711 amplifier module",
+      quantity: 1,
+      orderedQuantity: 1,
+      unitPrice: null
+    }
+  ],
+  resourceNote: "One load cell and one HX711 ordered. ESP32 not yet ordered. Load-cell price is a reported listing price; actual expenditure is not recorded.",
+  actualExpenditure: null
+},
   {
     id: "studio-content-box",
     code: "SSI / PROJECT 02",
