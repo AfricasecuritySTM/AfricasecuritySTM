@@ -122,7 +122,9 @@ function renderProject(projectId) {
   $("#project-title").textContent = project.name;
   $("#project-description").textContent = project.description;
 
-  renderRepositoryLink(project.repositoryUrl);
+  renderDocumentLinks(
+  project.documentsReady ? project.repositoryUrl : ""
+);
   renderGallery(project.media || []);
   renderComponents(project.components || [], project.resourceNote || "Resource information has not yet been established.");
   renderDocumentLinks(project.repositoryUrl);
