@@ -1,408 +1,233 @@
-/*
- * SSI Implementation Sequence — compact dashboard
- *
- * Update the CONFIG section when GitHub destinations, prices or media are confirmed.
- * This dashboard is a visual index. Detailed project progress belongs in GitHub documents.
- */
-
-const DOCUMENT_SECTIONS = [
-  { id: "01", title: "Project Overview & Purpose", file: "01-project-overview-and-purpose.md" },
-  { id: "02", title: "Development Status & Milestones", file: "02-development-status-and-milestones.md" },
-  { id: "03", title: "System Architecture & Design", file: "03-system-architecture-and-design.md" },
-  { id: "04", title: "Technical Research & Decisions", file: "04-technical-research-and-decisions.md" },
-  { id: "05", title: "Components & Bill of Materials", file: "05-components-and-bom.md" },
-  { id: "06", title: "Implementation & Build Records", file: "06-implementation-and-build-records.md" },
-  { id: "07", title: "Testing, Verification & Evidence", file: "07-testing-verification-and-evidence.md" },
-  { id: "08", title: "Budget, Procurement & Cost Tracking", file: "08-budget-procurement-and-cost-tracking.md" },
-  { id: "09", title: "Deployment & Operations", file: "09-deployment-and-operations.md" }
-];
-
-// CONFIG: add exact GitHub repository URLs only after confirming each destination.
-const PROJECTS = [
-  {
-  id: "stock-guardpro",
-  code: "SSI / PROJECT 01",
-  name: "Stock-GuardPro",
-  status: "Active planning",
-  statusType: "active",
-  description: "Weight-based shelf monitoring and inventory awareness.",
-  repositoryUrl: "https://github.com/AfricasecuritySTM/Stock-GuardPro",
-  documentsReady: false,
-  media: [],
-  components: [
-    {
-      name: "Load-Cell",
-      quantity: 4,
-      orderedQuantity: 1,
-      unitPrice: 2500
-    },
-    {
-      name: "ESP32",
-      quantity: 1,
-      orderedQuantity: 0,
-      unitPrice: null
-    },
-    {
-      name: "HX711",
-      quantity: 1,
-      orderedQuantity: 1,
-      unitPrice: null
-    }
-  ],
-  resourceNote: "One load cell and one HX711 ordered. ESP32 not yet ordered. Load-cell price is a reported listing price; actual expenditure is not recorded.",
-  actualExpenditure: null
-},
-  {
-    id: "studio-content-box",
-    code: "SSI / PROJECT 02",
-    name: "Studio Content Box",
-    status: "Selected for exploration",
-    statusType: "planned",
-    description: "A registered SSI project awaiting its problem definition and technical direction.",
-    repositoryUrl: "",
-    media: [],
-    components: [],
-    resourceNote: "Project requirements and component list have not yet been established.",
-    actualExpenditure: null
-  },
-  {
-    id: "auto-speed-monitoring-plus",
-    code: "SSI / PROJECT 03",
-    name: "Auto Speed Monitoring System PLUS",
-    status: "Selected for exploration",
-    statusType: "planned",
-    description: "A registered SSI project awaiting its problem definition and technical direction.",
-    repositoryUrl: "",
-    media: [],
-    components: [],
-    resourceNote: "Project requirements and component list have not yet been established.",
-    actualExpenditure: null
-  }
-];
-
-const $ = (selector) => document.querySelector(selector);
-let activeProject = PROJECTS[0];
-let galleryIndex = 0;
-let galleryTimer = null;
-
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
+:root {
+  color-scheme: light;
+  --ink: #18283d;
+  --muted: #697a8f;
+  --muted-soft: #93a0ae;
+  --line: #e3e9f0;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --canvas: #f2f5f8;
+  --navy: #10233b;
+  --navy-soft: #1c3552;
+  --blue: #2d6ca9;
+  --blue-soft: #eaf2fa;
+  --green: #1b7653;
+  --green-soft: #e8f5ee;
+  --amber: #8b610f;
+  --amber-soft: #fff4dd;
+  --shadow: 0 8px 25px rgba(22, 42, 66, .055);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-function formatCurrency(amount) {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency", currency: "NGN", maximumFractionDigits: 2
-  }).format(amount);
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.48; }
+button, select { font: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.site-header { background: var(--navy); color: #f7faff; }
+.header-inner {
+  width: min(900px, calc(100% - 32px));
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand-lockup { display: inline-flex; text-decoration: none; flex: 0 0 auto; }
+.brand-box {
+  min-width: 105px;
+  min-height: 58px;
+  padding: 7px 12px;
+  border: 1px solid rgba(218, 231, 246, .58);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .055);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+.brand-mark { color: #fff; font-size: 22px; line-height: 1; font-weight: 900; letter-spacing: .07em; }
+.brand-name { max-width: 145px; margin-top: 5px; color: #d4dfed; font-size: 8px; line-height: 1.15; font-weight: 700; letter-spacing: .025em; }
+.header-project-nav { display: flex; align-items: center; gap: 10px; }
+.header-project-nav label { color: #b9c8d9; font-size: 9px; font-weight: 850; letter-spacing: .12em; white-space: nowrap; }
+.header-project-nav select {
+  width: min(300px, 47vw);
+  min-width: 205px;
+  padding: 9px 34px 9px 11px;
+  border: 1px solid #455c77;
+  border-radius: 9px;
+  color: #f8fbff;
+  background: var(--navy-soft);
+  font-size: 11px;
+  cursor: pointer;
+}
+.header-project-nav select:focus { outline: 2px solid #a7c9eb; outline-offset: 2px; }
+.header-project-nav option { color: var(--ink); background: #fff; }
+
+.page-shell { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
+.intro-section { padding: 23px 0 14px; }
+.eyebrow { margin: 0 0 4px; color: var(--blue); font-size: 8px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 5px; color: var(--navy); font-size: clamp(23px, 3.7vw, 31px); line-height: 1.1; letter-spacing: -.04em; }
+.intro-copy { max-width: 680px; margin: 0; color: var(--muted); font-size: 11px; }
+.portfolio-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 9px 0 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.summary-item { min-width: 0; display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.73); }
+.summary-item span { color: var(--muted); font-size: 9px; }
+.summary-item strong { color: var(--navy); font-size: 11px; font-weight: 850; white-space: nowrap; }
+#portfolio-spend { font-size: 10px; }
+.sequence-line { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 10px 1px 2px; color: var(--muted); white-space: nowrap; scrollbar-width: thin; }
+.sequence-line span { font-size: 9px; font-weight: 750; }
+.sequence-line b { color: #a6b3c1; font-size: 11px; font-weight: 500; }
+.project-workspace { margin: 15px 0 27px; }
+.project-shell { padding: 17px 19px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+.project-heading { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.project-heading-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.project-code { color: var(--muted-soft); font-size: 8px; font-weight: 850; letter-spacing: .12em; }
+.status-pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 99px; font-size: 8px; font-weight: 850; }
+.status-active { color: var(--green); background: var(--green-soft); }
+.status-planned { color: var(--amber); background: var(--amber-soft); }
+.project-heading h2 { margin: 0 0 4px; font-size: 21px; line-height: 1.15; letter-spacing: -.035em; }
+.project-description { max-width: 680px; margin: 0 0 7px; color: var(--muted); font-size: 10px; }
+.repository-link { display: inline-flex; align-items: center; gap: 5px; color: var(--blue); font-size: 9px; font-weight: 800; text-decoration: none; }
+.repository-link:hover { text-decoration: underline; }
+.repository-link.is-unavailable { color: var(--muted-soft); cursor: default; }
+.visual-section, .resource-review, .engineering-records { padding-top: 14px; }
+.section-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 10px; }
+.section-heading-row h3 { margin: 0; color: var(--ink); font-size: 14px; letter-spacing: -.02em; }
+.gallery-counter, .component-count, .record-count { color: var(--muted-soft); font-size: 8px; font-weight: 850; letter-spacing: .09em; white-space: nowrap; }
+
+.gallery-frame {
+  position: relative;
+  min-height: 150px;
+  margin-top: 8px;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid #e0e7ef;
+  border-radius: 11px;
+  background: linear-gradient(130deg, #f4f7fb, #eaf0f6);
+}
+.gallery-empty { min-height: 132px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.empty-visual { min-height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 15px; border: 1px dashed #c4d1df; border-radius: 8px; color: #718399; background: rgba(255,255,255,.58); text-align: center; }
+.empty-visual-kicker { font-size: 8px; font-weight: 850; letter-spacing: .1em; }
+.empty-visual strong { font-size: 11px; font-weight: 750; }
+.empty-visual p { max-width: 390px; margin: 0; color: var(--muted); font-size: 9px; text-align: center; }
+.gallery-track { display: grid; grid-template-columns: minmax(0, 1fr); }
+.gallery-slot { position: relative; min-width: 0; overflow: hidden; aspect-ratio: 16 / 7; border-radius: 8px; background: #dfe7f0; }
+.gallery-slot img, .gallery-slot video { display: block; width: 100%; height: 100%; object-fit: cover; background: #17263b; }
+.gallery-slot video { object-fit: contain; }
+.gallery-kind-label { position: absolute; top: 9px; left: 9px; padding: 4px 7px; border-radius: 5px; color: #fff; background: rgba(13, 29, 48, .78); font-size: 8px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.gallery-slot-caption { position: absolute; right: 8px; bottom: 8px; left: 8px; padding: 6px 8px; border-radius: 5px; color: #fff; background: rgba(13, 29, 48, .76); font-size: 9px; line-height: 1.35; }
+.gallery-slot.is-entering-from-right { animation: gallery-slide-from-right .32s ease-out both; }
+.gallery-slot.is-entering-from-left { animation: gallery-slide-from-left .32s ease-out both; }
+@keyframes gallery-slide-from-right { from { opacity: .35; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes gallery-slide-from-left { from { opacity: .35; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+.media-fallback { width: 100%; height: 100%; min-height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 16px; color: var(--muted); background: linear-gradient(130deg, #eef3f8, #e0e8f1); text-align: center; }
+.media-fallback strong { color: var(--ink); font-size: 11px; }
+.media-fallback span { font-size: 9px; }
+.gallery-control { position: absolute; z-index: 2; top: 50%; width: 27px; height: 27px; display: grid; place-items: center; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: white; background: rgba(16,35,59,.78); font-size: 20px; line-height: 1; cursor: pointer; }
+.gallery-control:hover { background: rgba(16,35,59,.96); }
+.gallery-prev { left: 14px; }
+.gallery-next { right: 14px; }
+.gallery-footer { min-height: 19px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
+.gallery-dots { display: flex; align-items: center; gap: 5px; }
+.gallery-dots:empty { display: none; }
+.gallery-dot { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 99px; background: #c8d2de; cursor: pointer; }
+.gallery-dot[aria-current="true"] { width: 14px; background: var(--blue); }
+.gallery-hint { color: var(--muted-soft); font-size: 8px; }
+
+.resource-review { border-top: 1px solid var(--line); margin-top: 10px; }
+.resource-heading { margin-bottom: 6px; }
+.tracker-intro { margin: 0 0 8px; color: var(--muted); font-size: 9px; }
+.tracker-intro code { padding: 1px 4px; border-radius: 4px; color: var(--navy); background: var(--blue-soft); font-size: 8px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.bom-table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+.bom-table th, .bom-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); font-size: 9px; }
+.bom-table th { color: var(--muted); background: var(--surface-soft); font-size: 8px; font-weight: 850; letter-spacing: .035em; }
+.bom-table td { color: var(--ink); }
+.bom-table th:nth-child(1), .bom-table td:nth-child(1) { width: 31%; }
+.bom-table th:nth-child(2), .bom-table td:nth-child(2) { width: 8%; text-align: center; }
+.bom-table th:nth-child(3), .bom-table td:nth-child(3), .bom-table th:nth-child(4), .bom-table td:nth-child(4) { width: 14%; text-align: right; white-space: nowrap; }
+.bom-table th.status-column, .bom-table td.status-cell { width: 16.5%; text-align: center; }
+.bom-table tr:last-child td { border-bottom: 0; }
+.component-name { font-weight: 750; }
+.numeric-cell { font-variant-numeric: tabular-nums; }
+.subtotal-cell { font-weight: 800; }
+.status-cell { border-left: 1px solid #edf1f5; }
+.purchase-indicator { min-width: 22px; min-height: 22px; display: inline-flex; align-items: center; justify-content: center; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 900; }
+.purchase-indicator.is-current { color: var(--amber); background: var(--amber-soft); }
+.purchase-indicator.is-inactive { color: #9aa6b4; background: #f0f3f6; }
+.empty-table-cell { color: var(--muted); text-align: center; }
+.procurement-totals { margin-top: 8px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+.cost-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 9px; }
+.cost-line:last-child { border-bottom: 0; }
+.cost-line span { color: var(--muted); }
+.cost-line strong { color: var(--ink); font-size: 10px; font-variant-numeric: tabular-nums; text-align: right; }
+.cost-grand-total { background: var(--navy); }
+.cost-grand-total span, .cost-grand-total strong { color: #fff; }
+.cost-grand-total strong { font-size: 12px; }
+.resource-summary { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 7px 1px 0; }
+.resource-summary span { color: var(--muted); font-size: 8px; }
+#purchase-summary { color: var(--navy); font-weight: 800; }
+
+.engineering-records { margin-top: 11px; border-top: 1px solid var(--line); }
+.records-heading { align-items: end; margin-bottom: 8px; }
+.records-intro { margin: 3px 0 0; color: var(--muted); font-size: 9px; }
+.document-links { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.document-link-row { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: #fff; }
+.document-link-row:last-child { border-bottom: 0; }
+.document-number { flex: 0 0 25px; color: var(--muted-soft); font-size: 8px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.document-link { min-width: 0; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink); font-size: 9px; font-weight: 750; text-decoration: none; }
+.document-link:hover { color: var(--blue); }
+.document-link.is-unavailable { color: #8a97a6; cursor: default; }
+.document-link-status { flex: 0 0 auto; color: var(--muted-soft); font-size: 8px; font-weight: 650; }
+.document-link .external-mark { color: var(--blue); font-size: 11px; }
+.links-note { margin: 7px 1px 0; color: var(--muted-soft); font-size: 8px; }
+.site-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 20px; border-top: 1px solid var(--line); color: var(--muted-soft); font-size: 8px; }
+
+@media (max-width: 620px) {
+  .header-inner { min-height: 72px; width: min(100% - 24px, 820px); gap: 10px; }
+  .brand-box { min-width: 88px; min-height: 52px; padding: 6px 8px; }
+  .brand-mark { font-size: 19px; }
+  .brand-name { max-width: 112px; font-size: 7px; }
+  .header-project-nav { flex: 1; justify-content: flex-end; align-items: flex-start; flex-direction: column; gap: 3px; }
+  .header-project-nav label { font-size: 7px; }
+  .header-project-nav select { width: 100%; min-width: 0; max-width: 100%; padding: 8px 8px; font-size: 9px; }
+  .page-shell { width: min(100% - 24px, 820px); }
+  .intro-section { padding-top: 19px; }
+  .portfolio-summary { gap: 5px; }
+  .summary-item { padding: 5px 7px; }
+  .summary-item span { font-size: 8px; }
+  .summary-item strong { font-size: 9px; }
+  .sequence-line { gap: 5px; }
+  .sequence-line span { font-size: 8px; }
+  .project-shell { padding: 13px 12px 14px; border-radius: 12px; }
+  .gallery-frame { min-height: 116px; padding: 6px; }
+  .gallery-empty { min-height: 116px; }
+  .empty-visual { min-height: 116px; padding: 12px; }
+  .gallery-slot { aspect-ratio: 16 / 9; }
+  .gallery-slot-caption { font-size: 8px; }
+  .gallery-control { width: 23px; height: 23px; font-size: 17px; }
+  .gallery-prev { left: 8px; }
+  .gallery-next { right: 8px; }
+  .bom-table th, .bom-table td { padding: 7px 6px; font-size: 8px; }
+  .bom-table th { font-size: 7px; }
+  .cost-line { padding: 7px 8px; }
+  .site-footer { flex-direction: column; }
 }
 
-function renderPortfolioSummary() {
-  const activeCount = PROJECTS.filter((project) => project.statusType === "active").length;
-  const awaitingCount = PROJECTS.length - activeCount;
-  const confirmedSpend = PROJECTS.reduce((sum, project) => sum + (Number(project.actualExpenditure) || 0), 0);
-
-  $("#project-count").textContent = String(PROJECTS.length).padStart(2, "0");
-  $("#active-count").textContent = String(activeCount).padStart(2, "0");
-  $("#awaiting-count").textContent = String(awaitingCount).padStart(2, "0");
-  $("#portfolio-spend").textContent = confirmedSpend > 0 ? formatCurrency(confirmedSpend) : "Not recorded";
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
-function renderProject(projectId) {
-  const project = PROJECTS.find((item) => item.id === projectId);
-  if (!project) return;
-
-  activeProject = project;
-  galleryIndex = 0;
-  window.clearInterval(galleryTimer);
-
-  $("#project-code").textContent = project.code;
-  $("#project-status").textContent = project.status;
-  $("#project-status").className = `status-pill ${project.statusType === "active" ? "status-active" : "status-planned"}`;
-  $("#project-title").textContent = project.name;
-  $("#project-description").textContent = project.description;
-
-  renderDocumentLinks(
-  project.documentsReady ? project.repositoryUrl : ""
-);
-  renderGallery(project.media || []);
-  renderComponents(project.components || [], project.resourceNote || "Resource information has not yet been established.");
-  renderDocumentLinks(project.repositoryUrl);
-}
-
-function renderRepositoryLink(repositoryUrl) {
-  const link = $("#repository-link");
-  if (repositoryUrl && /^https:\/\/github\.com\//i.test(repositoryUrl)) {
-    link.href = repositoryUrl.replace(/\/$/, "");
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.removeAttribute("aria-disabled");
-    link.removeAttribute("tabindex");
-    link.classList.remove("is-unavailable");
-    link.textContent = "Open project repository ↗";
-  } else {
-    link.removeAttribute("href");
-    link.removeAttribute("target");
-    link.setAttribute("aria-disabled", "true");
-    link.setAttribute("tabindex", "-1");
-    link.classList.add("is-unavailable");
-    link.textContent = "Project repository link pending";
-  }
-}
-
-function getMediaKind(item) {
-  const type = String(item?.type || "image").toLowerCase();
-  if (type === "video") return "Review footage";
-  if (type === "diagram") return "Diagram";
-  return "Photograph";
-}
-
-function createGallerySlot(item, fallbackIndex, direction = "next", animate = true) {
-  const slot = document.createElement("div");
-  slot.className = `gallery-slot${animate ? (direction === "previous" ? " is-entering-from-left" : " is-entering-from-right") : ""}`;
-
-  if (!item) {
-    slot.innerHTML = '<div class="media-fallback"><strong>Project visual unavailable</strong><span>Check the media file path.</span></div>';
-    return slot;
-  }
-
-  const mediaKind = getMediaKind(item);
-  const mediaType = String(item.type || "image").toLowerCase();
-
-  if (mediaType === "video") {
-    const video = document.createElement("video");
-    video.src = item.src;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.setAttribute("aria-label", item.alt || item.caption || "Project review footage");
-    video.addEventListener("play", () => window.clearInterval(galleryTimer));
-    video.addEventListener("pause", () => {
-      if (!video.ended) restartGalleryTimer();
-    });
-    video.addEventListener("ended", restartGalleryTimer);
-    slot.appendChild(video);
-  } else {
-    const image = document.createElement("img");
-    image.src = item.src;
-    image.alt = item.alt || item.caption || `${activeProject.name} ${mediaKind.toLowerCase()} ${fallbackIndex + 1}`;
-    image.loading = "eager";
-    image.addEventListener("error", () => {
-      slot.innerHTML = '<div class="media-fallback"><strong>Visual could not be loaded</strong><span>Check that the asset exists at the configured path.</span></div>';
-    }, { once: true });
-    slot.appendChild(image);
-  }
-
-  const kind = document.createElement("span");
-  kind.className = "gallery-kind-label";
-  kind.textContent = mediaKind;
-  slot.appendChild(kind);
-
-  if (item.caption) {
-    const caption = document.createElement("span");
-    caption.className = "gallery-slot-caption";
-    caption.textContent = item.caption;
-    slot.appendChild(caption);
-  }
-  return slot;
-}
-
-function renderGallery(media) {
-  const empty = $("#gallery-empty");
-  const track = $("#gallery-track");
-  const previous = $("#gallery-prev");
-  const next = $("#gallery-next");
-  const dots = $("#gallery-dots");
-  const counter = $("#gallery-counter");
-  const hint = $("#gallery-hint");
-
-  window.clearInterval(galleryTimer);
-  dots.innerHTML = "";
-  track.innerHTML = "";
-
-  if (media.length === 0) {
-    empty.hidden = false;
-    track.hidden = true;
-    previous.hidden = true;
-    next.hidden = true;
-    counter.textContent = "No visuals yet";
-    hint.textContent = "Photographs, diagrams and review footage will share this space.";
-    return;
-  }
-
-  empty.hidden = true;
-  track.hidden = false;
-  previous.hidden = media.length <= 1;
-  next.hidden = media.length <= 1;
-  counter.textContent = `1 / ${media.length}`;
-  hint.textContent = "One visual at a time · Photographs, diagrams and videos";
-
-  media.forEach((item, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "gallery-dot";
-    dot.setAttribute("aria-label", `Show visual ${index + 1}: ${getMediaKind(item)}`);
-    dot.addEventListener("click", () => {
-      const direction = index < galleryIndex ? "previous" : "next";
-      galleryIndex = index;
-      paintGalleryItem(media, direction);
-      restartGalleryTimer();
-    });
-    dots.appendChild(dot);
-  });
-
-  paintGalleryItem(media, "next", false);
-  restartGalleryTimer();
-}
-
-function paintGalleryItem(media, direction = "next", animate = true) {
-  const track = $("#gallery-track");
-  track.innerHTML = "";
-  const item = media[galleryIndex];
-  track.appendChild(createGallerySlot(item, galleryIndex, direction, animate));
-
-  $("#gallery-counter").textContent = `${galleryIndex + 1} / ${media.length}`;
-  $("#gallery-dots").querySelectorAll(".gallery-dot").forEach((dot, index) => {
-    dot.setAttribute("aria-current", index === galleryIndex ? "true" : "false");
-  });
-}
-
-function moveGallery(direction) {
-  const media = activeProject.media || [];
-  if (media.length <= 1) return;
-  galleryIndex = (galleryIndex + direction + media.length) % media.length;
-  paintGalleryItem(media, direction > 0 ? "next" : "previous");
-  restartGalleryTimer();
-}
-
-function restartGalleryTimer() {
-  window.clearInterval(galleryTimer);
-  const media = activeProject.media || [];
-  if (media.length <= 1) return;
-
-  // Keep a video visible while it is playing; continue the gallery after it ends.
-  const visibleVideo = $("#gallery-track").querySelector("video");
-  if (visibleVideo && !visibleVideo.paused) return;
-
-  galleryTimer = window.setInterval(() => {
-    const video = $("#gallery-track").querySelector("video");
-    if (video && !video.paused) return;
-    galleryIndex = (galleryIndex + 1) % media.length;
-    paintGalleryItem(media, "next");
-    restartGalleryTimer();
-  }, 6500);
-}
-
-function renderComponents(components, note) {
-  const body = $("#bom-preview-body");
-  const count = $("#component-count");
-  const noteElement = $("#resource-note");
-  const totalElement = $("#resource-total");
-  body.innerHTML = "";
-
-  if (components.length === 0) {
-    body.innerHTML = '<tr><td colspan="3">Requirements not yet recorded.</td></tr>';
-    count.textContent = "Not established";
-    noteElement.textContent = note;
-    totalElement.textContent = "Estimated total: Pending";
-    return;
-  }
-
-  let estimatedTotal = 0;
-  let hasCompletePrices = true;
-
-  components.forEach((component) => {
-    const row = document.createElement("tr");
-    const priceText = component.unitPrice == null ? "Pending" : formatCurrency(component.unitPrice);
-    if (component.unitPrice == null) {
-      hasCompletePrices = false;
-    } else {
-      estimatedTotal += Number(component.unitPrice) * Number(component.quantity);
-    }
-
-    const nameCell = document.createElement("td");
-    nameCell.textContent = component.name;
-    const quantityCell = document.createElement("td");
-    quantityCell.textContent = String(component.quantity);
-    const priceCell = document.createElement("td");
-    priceCell.textContent = priceText;
-    row.append(nameCell, quantityCell, priceCell);
-    body.appendChild(row);
-  });
-
-  count.textContent = `${components.length} item ${components.length === 1 ? "type" : "types"}`;
-  noteElement.textContent = note;
-  totalElement.textContent = hasCompletePrices
-    ? `Estimated total: ${formatCurrency(estimatedTotal)}`
-    : "Estimated total: Pending prices";
-}
-
-function buildDocumentUrl(repositoryUrl, fileName) {
-  if (!repositoryUrl || !/^https:\/\/github\.com\//i.test(repositoryUrl)) return "";
-  const cleanRepoUrl = repositoryUrl.replace(/\/$/, "");
-  return `${cleanRepoUrl}/blob/main/docs/${encodeURIComponent(fileName)}`;
-}
-
-function renderDocumentLinks(repositoryUrl) {
-  const host = $("#document-links");
-  const note = $("#links-note");
-  host.innerHTML = "";
-  let activeLinks = 0;
-
-  DOCUMENT_SECTIONS.forEach((section) => {
-    const url = buildDocumentUrl(repositoryUrl, section.file);
-    const row = document.createElement("li");
-    row.className = "document-link-row";
-
-    const number = document.createElement("span");
-    number.className = "document-number";
-    number.textContent = section.id;
-
-    const link = document.createElement("a");
-    link.className = `document-link${url ? "" : " is-unavailable"}`;
-    link.textContent = section.title;
-
-    if (url) {
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      activeLinks += 1;
-      const mark = document.createElement("span");
-      mark.className = "external-mark";
-      mark.textContent = "↗";
-      link.appendChild(mark);
-    } else {
-      link.setAttribute("aria-disabled", "true");
-      link.tabIndex = -1;
-      const state = document.createElement("span");
-      state.className = "document-link-status";
-      state.textContent = "Link pending";
-      link.appendChild(state);
-    }
-
-    row.append(number, link);
-    host.appendChild(row);
-  });
-
-  note.textContent = activeLinks === DOCUMENT_SECTIONS.length
-    ? "All nine documentation destinations are linked to this project's GitHub repository."
-    : "Section names are prepared. Direct links will activate when the confirmed repository URL and matching document files are in place.";
-}
-
-function initProjectNavigation() {
-  $("#project-select").addEventListener("change", (event) => {
-    renderProject(event.target.value);
-  });
-}
-
-function initGalleryControls() {
-  $("#gallery-prev").addEventListener("click", () => moveGallery(-1));
-  $("#gallery-next").addEventListener("click", () => moveGallery(1));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderPortfolioSummary();
-  initProjectNavigation();
-  initGalleryControls();
-  renderProject(PROJECTS[0].id);
-});
