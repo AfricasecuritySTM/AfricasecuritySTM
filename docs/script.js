@@ -1,151 +1,472 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SSI Implementation Sequence: a visual index of Smart Sentinel Infrastructure projects, procurement and engineering records.">
-  <meta name="theme-color" content="#10233b">
-  <title>SSI Implementation Sequence</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a class="brand-lockup" href="#top" aria-label="Smart Sentinel Infrastructure home">
-        <span class="brand-box">
-          <strong class="brand-mark">SSI</strong>
-          <span class="brand-name">Smart Sentinel Infrastructure</span>
-        </span>
-      </a>
-      <div class="header-project-nav">
-        <label for="project-select">PROJECT NAVIGATION</label>
-        <select id="project-select" aria-label="Choose an SSI project">
-          <option value="stock-guardpro">Stock-GuardPro</option>
-          <option value="studio-content-box">Studio Content Box</option>
-          <option value="auto-speed-monitoring-plus">Auto Speed Monitoring System PLUS</option>
-        </select>
-      </div>
-    </div>
-  </header>
+/*
+ * SSI Implementation Sequence
+ *
+ * MAINTENANCE NOTES
+ * 1. The dashboard is a visual index. Detailed engineering records remain in GitHub.
+ * 2. Update component details and purchase status in the PROJECTS data below.
+ * 3. To confirm a purchase, change purchaseStatus from "pending" to "purchased".
+ * 4. Enter a deliveryCharge only when the delivery fee is confirmed.
+ * 5. After editing, save and commit script.js to the AfricasecuritySTM repository.
+ */
 
-  <main class="page-shell">
-    <section class="intro-section" aria-labelledby="page-title">
-      <p class="eyebrow">SMART SENTINEL INFRASTRUCTURE</p>
-      <h1 id="page-title">SSI Implementation Sequence</h1>
-      <p class="intro-copy">A visual index of SSI projects, procurement activity and the engineering records behind each project.</p>
-    </section>
+const DOCUMENT_SECTIONS = [
+  { id: "01", title: "Project Overview & Purpose", file: "project-overview-and-purpose.md" },
+  { id: "02", title: "Development Status & Milestones", file: "development-status-and-milestones.md" },
+  { id: "03", title: "System Architecture & Design", file: "system-architecture-and-design.md" },
+  { id: "04", title: "Technical Research & Decisions", file: "technical-research-and-decisions.md" },
+  { id: "05", title: "Components & BOM", file: "components-and-bom.md" },
+  { id: "06", title: "Implementation & Build Records", file: "implementation-and-build-records.md" },
+  { id: "07", title: "Testing, Verification & Evidence", file: "testing-verification-and-evidence.md" },
+  { id: "08", title: "Budget, Procurement & Cost Tracking", file: "budget-procurement-and-cost-tracking.md" },
+  { id: "09", title: "Deployment & Operations", file: "deployment-and-operations.md" }
+];
 
-    <section class="portfolio-summary" aria-label="SSI portfolio summary">
-      <div class="summary-item"><span>Projects registered</span><strong id="project-count">03</strong></div>
-      <div class="summary-item"><span>Active planning</span><strong id="active-count">01</strong></div>
-      <div class="summary-item"><span>Awaiting definition</span><strong id="awaiting-count">02</strong></div>
-      <div class="summary-item"><span>Recorded expenditure</span><strong id="portfolio-spend">Not recorded</strong></div>
-    </section>
+const PROJECTS = [
+  {
+    id: "stock-guardpro",
+    code: "SSI / PROJECT 01",
+    name: "Stock-GuardPro",
+    status: "Active planning",
+    statusType: "active",
+    description: "Weight-based shelf monitoring and inventory awareness.",
+    repositoryUrl: "https://github.com/AfricasecuritySTM/Stock-GuardPro",
+    media: [],
+    components: [
+      {
+        name: "50kg Body Load Cell Weighing Sensor",
+        quantity: 4,
+        unitPrice: 2700,
+        purchaseStatus: "pending"
+      },
+      {
+        name: "ESP-32 WiFi+Bluetooth Development Board",
+        quantity: 1,
+        unitPrice: 9850,
+        purchaseStatus: "pending"
+      },
+      {
+        name: "Dual Channel HX711 Weighing Module",
+        quantity: 1,
+        unitPrice: 1850,
+        purchaseStatus: "pending"
+      }
+    ],
+    // Keep null until Konga or the delivery provider confirms the fee.
+    deliveryCharge: null,
+    deliveryPaid: false,
+    resourceNote: "Items are identified and priced from the current Konga cart. Purchase has not yet been confirmed."
+  },
+  {
+    id: "studio-content-box",
+    code: "SSI / PROJECT 02",
+    name: "Studio Content Box",
+    status: "Selected for exploration",
+    statusType: "planned",
+    description: "A registered SSI project awaiting its problem definition and technical direction.",
+    repositoryUrl: "",
+    media: [],
+    components: [],
+    deliveryCharge: null,
+    deliveryPaid: false,
+    resourceNote: "Project requirements and component list have not yet been established."
+  },
+  {
+    id: "auto-speed-monitoring-plus",
+    code: "SSI / PROJECT 03",
+    name: "Auto Speed Monitoring System PLUS",
+    status: "Selected for exploration",
+    statusType: "planned",
+    description: "A registered SSI project awaiting its problem definition and technical direction.",
+    repositoryUrl: "",
+    media: [],
+    components: [],
+    deliveryCharge: null,
+    deliveryPaid: false,
+    resourceNote: "Project requirements and component list have not yet been established."
+  }
+];
 
-    <section class="sequence-line" aria-label="Implementation stages">
-      <span>Problem</span><b>›</b><span>Research</span><b>›</b><span>Architecture</span><b>›</b><span>Implementation</span><b>›</b><span>Verification</span><b>›</b><span>Deployment</span>
-    </section>
+const $ = (selector) => document.querySelector(selector);
+let activeProject = PROJECTS[0];
+let galleryIndex = 0;
+let galleryTimer = null;
 
-    <section class="project-workspace" aria-labelledby="project-title">
-      <article class="project-shell" id="project-shell">
-        <header class="project-heading">
-          <div class="project-heading-meta">
-            <span class="project-code" id="project-code">SSI / PROJECT 01</span>
-            <span class="status-pill status-active" id="project-status">Active planning</span>
-          </div>
-          <h2 id="project-title">Stock-GuardPro</h2>
-          <p class="project-description" id="project-description">Intelligent shelf monitoring and inventory awareness.</p>
-          <a class="repository-link is-unavailable" id="repository-link" aria-disabled="true" tabindex="-1">Project repository link pending</a>
-        </header>
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0
+  }).format(amount);
+}
 
-        <section class="visual-section" aria-label="Project visual gallery">
-          <div class="section-heading-row">
-            <div>
-              <p class="eyebrow">PROJECT VISUALS</p>
-              <h3>Project gallery</h3>
-            </div>
-            <span class="gallery-counter" id="gallery-counter">0 visuals</span>
-          </div>
-          <div class="gallery-frame" id="gallery-frame" aria-live="polite">
-            <div class="gallery-empty" id="gallery-empty">
-              <div class="empty-visual">
-                <span class="empty-visual-kicker">PROJECT VISUALS</span>
-                <strong>Photographs · Diagrams · Review footage</strong>
-                <p>One visual appears at a time. The gallery will display project photographs, diagrams and videos as media is added.</p>
-              </div>
-            </div>
-            <div class="gallery-track" id="gallery-track" hidden></div>
-            <button class="gallery-control gallery-prev" id="gallery-prev" type="button" aria-label="Previous visuals" hidden>‹</button>
-            <button class="gallery-control gallery-next" id="gallery-next" type="button" aria-label="Next visuals" hidden>›</button>
-          </div>
-          <div class="gallery-footer">
-            <div class="gallery-dots" id="gallery-dots" aria-label="Choose gallery position"></div>
-            <span class="gallery-hint" id="gallery-hint">Visual records pending</span>
-          </div>
-        </section>
+function renderPortfolioSummary() {
+  const activeCount = PROJECTS.filter((project) => project.statusType === "active").length;
+  const awaitingCount = PROJECTS.length - activeCount;
+  const confirmedSpend = PROJECTS.reduce((projectTotal, project) => {
+    const purchasedComponents = (project.components || []).reduce((componentTotal, component) => {
+      if (component.purchaseStatus !== "purchased" || component.unitPrice == null) return componentTotal;
+      return componentTotal + (Number(component.unitPrice) * Number(component.quantity));
+    }, 0);
+    const paidDelivery = project.deliveryPaid && project.deliveryCharge != null
+      ? Number(project.deliveryCharge)
+      : 0;
+    return projectTotal + purchasedComponents + paidDelivery;
+  }, 0);
 
-        <section class="resource-review" aria-labelledby="resource-title">
-          <div class="section-heading-row resource-heading">
-            <div>
-              <p class="eyebrow">PROCUREMENT & INVESTMENT</p>
-              <h3 id="resource-title">Procurement & Investment Tracker</h3>
-            </div>
-            <span class="component-count" id="component-count">3 component types</span>
-          </div>
+  $("#project-count").textContent = String(PROJECTS.length).padStart(2, "0");
+  $("#active-count").textContent = String(activeCount).padStart(2, "0");
+  $("#awaiting-count").textContent = String(awaitingCount).padStart(2, "0");
+  $("#portfolio-spend").textContent = confirmedSpend > 0
+    ? formatCurrency(confirmedSpend)
+    : "Not recorded";
+}
 
-          <p class="tracker-intro">Track each selected component from purchase pending to purchased. Update the component record in <code>script.js</code> when a purchase is confirmed.</p>
+function renderProject(projectId) {
+  const project = PROJECTS.find((item) => item.id === projectId);
+  if (!project) return;
 
-          <div class="table-scroll">
-            <table class="bom-table">
-              <thead>
-                <tr>
-                  <th scope="col">Component</th>
-                  <th scope="col">Quantity</th>
-                  <th scope="col">Unit price</th>
-                  <th scope="col">Subtotal</th>
-                  <th scope="col" class="status-column">Purchase pending</th>
-                  <th scope="col" class="status-column">Purchased</th>
-                </tr>
-              </thead>
-              <tbody id="bom-preview-body">
-                <tr><td colspan="6">Loading component records…</td></tr>
-              </tbody>
-            </table>
-          </div>
+  activeProject = project;
+  galleryIndex = 0;
+  window.clearInterval(galleryTimer);
 
-          <div class="procurement-totals" aria-label="Procurement cost summary">
-            <div class="cost-line"><span>Component subtotal</span><strong id="component-subtotal">Pending</strong></div>
-            <div class="cost-line"><span>Delivery charges</span><strong id="delivery-charge">Not confirmed</strong></div>
-            <div class="cost-line cost-grand-total"><span>Total including delivery</span><strong id="procurement-total">Pending delivery cost</strong></div>
-          </div>
-          <div class="resource-summary">
-            <span id="resource-note">Component prices are listing values. No purchase is confirmed yet.</span>
-            <span id="purchase-summary">0 of 3 component types purchased</span>
-          </div>
-        </section>
+  $("#project-code").textContent = project.code;
+  $("#project-status").textContent = project.status;
+  $("#project-status").className = `status-pill ${project.statusType === "active" ? "status-active" : "status-planned"}`;
+  $("#project-title").textContent = project.name;
+  $("#project-description").textContent = project.description;
 
-        <section class="engineering-records" aria-labelledby="records-title">
-          <div class="section-heading-row records-heading">
-            <div>
-              <p class="eyebrow">GITHUB DOCUMENTATION</p>
-              <h3 id="records-title">Engineering records</h3>
-              <p class="records-intro">Select a section to open its full project document in GitHub.</p>
-            </div>
-            <span class="record-count">01–09</span>
-          </div>
-          <ol class="document-links" id="document-links">
-            <!-- The nine links are generated from the exact filenames in script.js. -->
-          </ol>
-          <p class="links-note" id="links-note">Engineering record links will load from the Stock-GuardPro repository.</p>
-        </section>
-      </article>
-    </section>
+  renderRepositoryLink(project.repositoryUrl);
+  renderGallery(project.media || []);
+  renderComponents(project.components || [], project.resourceNote || "Resource information has not yet been established.", project.deliveryCharge);
+  renderDocumentLinks(project.repositoryUrl);
+}
 
-    <footer class="site-footer">
-      <span>Smart Sentinel Infrastructure · SSI Implementation Sequence</span>
-      <span>Project summaries are visual indexes; detailed engineering records live in GitHub.</span>
-    </footer>
-  </main>
-</body>
-</html>
+function renderRepositoryLink(repositoryUrl) {
+  const link = $("#repository-link");
+
+  if (repositoryUrl && /^https:\/\/github\.com\//i.test(repositoryUrl)) {
+    link.href = repositoryUrl.replace(/\/$/, "");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.removeAttribute("aria-disabled");
+    link.removeAttribute("tabindex");
+    link.classList.remove("is-unavailable");
+    link.textContent = "Open project repository ↗";
+    return;
+  }
+
+  link.removeAttribute("href");
+  link.removeAttribute("target");
+  link.setAttribute("aria-disabled", "true");
+  link.setAttribute("tabindex", "-1");
+  link.classList.add("is-unavailable");
+  link.textContent = "Project repository link pending";
+}
+
+function getMediaKind(item) {
+  const type = String(item?.type || "image").toLowerCase();
+  if (type === "video") return "Review footage";
+  if (type === "diagram") return "Diagram";
+  return "Photograph";
+}
+
+function createGallerySlot(item, fallbackIndex, direction = "next", animate = true) {
+  const slot = document.createElement("div");
+  slot.className = `gallery-slot${animate ? (direction === "previous" ? " is-entering-from-left" : " is-entering-from-right") : ""}`;
+
+  if (!item) {
+    slot.innerHTML = '<div class="media-fallback"><strong>Project visual unavailable</strong><span>Check the media file path.</span></div>';
+    return slot;
+  }
+
+  const mediaKind = getMediaKind(item);
+  const mediaType = String(item.type || "image").toLowerCase();
+
+  if (mediaType === "video") {
+    const video = document.createElement("video");
+    video.src = item.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", item.alt || item.caption || "Project review footage");
+    video.addEventListener("play", () => window.clearInterval(galleryTimer));
+    video.addEventListener("pause", () => {
+      if (!video.ended) restartGalleryTimer();
+    });
+    video.addEventListener("ended", restartGalleryTimer);
+    slot.appendChild(video);
+  } else {
+    const image = document.createElement("img");
+    image.src = item.src;
+    image.alt = item.alt || item.caption || `${activeProject.name} ${mediaKind.toLowerCase()} ${fallbackIndex + 1}`;
+    image.loading = "eager";
+    image.addEventListener("error", () => {
+      slot.innerHTML = '<div class="media-fallback"><strong>Visual could not be loaded</strong><span>Check that the asset exists at the configured path.</span></div>';
+    }, { once: true });
+    slot.appendChild(image);
+  }
+
+  const kind = document.createElement("span");
+  kind.className = "gallery-kind-label";
+  kind.textContent = mediaKind;
+  slot.appendChild(kind);
+
+  if (item.caption) {
+    const caption = document.createElement("span");
+    caption.className = "gallery-slot-caption";
+    caption.textContent = item.caption;
+    slot.appendChild(caption);
+  }
+
+  return slot;
+}
+
+function renderGallery(media) {
+  const empty = $("#gallery-empty");
+  const track = $("#gallery-track");
+  const previous = $("#gallery-prev");
+  const next = $("#gallery-next");
+  const dots = $("#gallery-dots");
+  const counter = $("#gallery-counter");
+  const hint = $("#gallery-hint");
+
+  window.clearInterval(galleryTimer);
+  dots.innerHTML = "";
+  track.innerHTML = "";
+
+  if (media.length === 0) {
+    empty.hidden = false;
+    track.hidden = true;
+    previous.hidden = true;
+    next.hidden = true;
+    counter.textContent = "No visuals yet";
+    hint.textContent = "Photographs, diagrams and review footage will share this space.";
+    return;
+  }
+
+  empty.hidden = true;
+  track.hidden = false;
+  previous.hidden = media.length <= 1;
+  next.hidden = media.length <= 1;
+  counter.textContent = `1 / ${media.length}`;
+  hint.textContent = "One visual at a time · Photographs, diagrams and videos";
+
+  media.forEach((item, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "gallery-dot";
+    dot.setAttribute("aria-label", `Show visual ${index + 1}: ${getMediaKind(item)}`);
+    dot.addEventListener("click", () => {
+      const direction = index < galleryIndex ? "previous" : "next";
+      galleryIndex = index;
+      paintGalleryItem(media, direction);
+      restartGalleryTimer();
+    });
+    dots.appendChild(dot);
+  });
+
+  paintGalleryItem(media, "next", false);
+  restartGalleryTimer();
+}
+
+function paintGalleryItem(media, direction = "next", animate = true) {
+  const track = $("#gallery-track");
+  track.innerHTML = "";
+  track.appendChild(createGallerySlot(media[galleryIndex], galleryIndex, direction, animate));
+  $("#gallery-counter").textContent = `${galleryIndex + 1} / ${media.length}`;
+
+  $("#gallery-dots").querySelectorAll(".gallery-dot").forEach((dot, index) => {
+    dot.setAttribute("aria-current", index === galleryIndex ? "true" : "false");
+  });
+}
+
+function moveGallery(direction) {
+  const media = activeProject.media || [];
+  if (media.length <= 1) return;
+
+  galleryIndex = (galleryIndex + direction + media.length) % media.length;
+  paintGalleryItem(media, direction > 0 ? "next" : "previous");
+  restartGalleryTimer();
+}
+
+function restartGalleryTimer() {
+  window.clearInterval(galleryTimer);
+  const media = activeProject.media || [];
+  if (media.length <= 1) return;
+
+  const visibleVideo = $("#gallery-track").querySelector("video");
+  if (visibleVideo && !visibleVideo.paused) return;
+
+  galleryTimer = window.setInterval(() => {
+    const video = $("#gallery-track").querySelector("video");
+    if (video && !video.paused) return;
+
+    galleryIndex = (galleryIndex + 1) % media.length;
+    paintGalleryItem(media, "next");
+    restartGalleryTimer();
+  }, 6500);
+}
+
+function createPurchaseIndicator(isActive, activeLabel, inactiveLabel) {
+  const indicator = document.createElement("span");
+  indicator.className = `purchase-indicator ${isActive ? "is-current" : "is-inactive"}`;
+  indicator.textContent = isActive ? "✓" : "—";
+  indicator.setAttribute("aria-label", isActive ? activeLabel : inactiveLabel);
+  indicator.title = isActive ? activeLabel : inactiveLabel;
+  return indicator;
+}
+
+function renderComponents(components, note, deliveryCharge) {
+  const body = $("#bom-preview-body");
+  const count = $("#component-count");
+  const noteElement = $("#resource-note");
+  const purchaseSummary = $("#purchase-summary");
+  const componentSubtotalElement = $("#component-subtotal");
+  const deliveryElement = $("#delivery-charge");
+  const totalElement = $("#procurement-total");
+
+  body.innerHTML = "";
+
+  if (components.length === 0) {
+    body.innerHTML = '<tr><td colspan="6" class="empty-table-cell">Component requirements have not yet been recorded.</td></tr>';
+    count.textContent = "Not established";
+    noteElement.textContent = note;
+    purchaseSummary.textContent = "No component purchase records";
+    componentSubtotalElement.textContent = "Not established";
+    deliveryElement.textContent = "Not established";
+    totalElement.textContent = "Not established";
+    return;
+  }
+
+  let componentSubtotal = 0;
+  let allPricesKnown = true;
+  let purchasedCount = 0;
+
+  components.forEach((component) => {
+    const row = document.createElement("tr");
+    const lineSubtotal = component.unitPrice == null
+      ? null
+      : Number(component.unitPrice) * Number(component.quantity);
+
+    if (lineSubtotal == null || !Number.isFinite(lineSubtotal)) {
+      allPricesKnown = false;
+    } else {
+      componentSubtotal += lineSubtotal;
+    }
+
+    const isPurchased = component.purchaseStatus === "purchased";
+    if (isPurchased) purchasedCount += 1;
+
+    const nameCell = document.createElement("td");
+    nameCell.className = "component-name";
+    nameCell.textContent = component.name;
+
+    const quantityCell = document.createElement("td");
+    quantityCell.className = "numeric-cell";
+    quantityCell.textContent = String(component.quantity);
+
+    const unitPriceCell = document.createElement("td");
+    unitPriceCell.className = "numeric-cell";
+    unitPriceCell.textContent = component.unitPrice == null ? "Pending" : formatCurrency(component.unitPrice);
+
+    const subtotalCell = document.createElement("td");
+    subtotalCell.className = "numeric-cell subtotal-cell";
+    subtotalCell.textContent = lineSubtotal == null ? "Pending" : formatCurrency(lineSubtotal);
+
+    const pendingCell = document.createElement("td");
+    pendingCell.className = "status-cell";
+    pendingCell.appendChild(createPurchaseIndicator(!isPurchased, "Purchase pending", "Not pending"));
+
+    const purchasedCell = document.createElement("td");
+    purchasedCell.className = "status-cell";
+    purchasedCell.appendChild(createPurchaseIndicator(isPurchased, "Purchased", "Not yet purchased"));
+
+    row.append(nameCell, quantityCell, unitPriceCell, subtotalCell, pendingCell, purchasedCell);
+    body.appendChild(row);
+  });
+
+  const purchasedTypes = purchasedCount;
+  count.textContent = `${components.length} component ${components.length === 1 ? "type" : "types"}`;
+  noteElement.textContent = note;
+  purchaseSummary.textContent = `${purchasedTypes} of ${components.length} component types purchased`;
+  componentSubtotalElement.textContent = allPricesKnown ? formatCurrency(componentSubtotal) : "Pending prices";
+  deliveryElement.textContent = deliveryCharge == null ? "Not confirmed" : formatCurrency(deliveryCharge);
+
+  if (!allPricesKnown) {
+    totalElement.textContent = "Pending component prices";
+  } else if (deliveryCharge == null) {
+    totalElement.textContent = "Pending delivery cost";
+  } else {
+    totalElement.textContent = formatCurrency(componentSubtotal + Number(deliveryCharge));
+  }
+}
+
+function buildDocumentUrl(repositoryUrl, fileName) {
+  if (!repositoryUrl || !/^https:\/\/github\.com\//i.test(repositoryUrl)) return "";
+  const cleanRepoUrl = repositoryUrl.replace(/\/$/, "");
+  return `${cleanRepoUrl}/blob/main/docs/${encodeURIComponent(fileName)}`;
+}
+
+function renderDocumentLinks(repositoryUrl) {
+  const host = $("#document-links");
+  const note = $("#links-note");
+  host.innerHTML = "";
+  let activeLinks = 0;
+
+  DOCUMENT_SECTIONS.forEach((section) => {
+    const url = buildDocumentUrl(repositoryUrl, section.file);
+    const row = document.createElement("li");
+    row.className = "document-link-row";
+
+    const number = document.createElement("span");
+    number.className = "document-number";
+    number.textContent = section.id;
+
+    const link = document.createElement("a");
+    link.className = `document-link${url ? "" : " is-unavailable"}`;
+    link.textContent = section.title;
+
+    if (url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      activeLinks += 1;
+      const mark = document.createElement("span");
+      mark.className = "external-mark";
+      mark.textContent = "↗";
+      link.appendChild(mark);
+    } else {
+      link.setAttribute("aria-disabled", "true");
+      link.tabIndex = -1;
+      const state = document.createElement("span");
+      state.className = "document-link-status";
+      state.textContent = "Link pending";
+      link.appendChild(state);
+    }
+
+    row.append(number, link);
+    host.appendChild(row);
+  });
+
+  note.textContent = activeLinks === DOCUMENT_SECTIONS.length
+    ? "All nine engineering records link to the exact filenames in the Stock-GuardPro GitHub repository."
+    : "Section links will activate when the project repository URL is confirmed.";
+}
+
+function initProjectNavigation() {
+  $("#project-select").addEventListener("change", (event) => {
+    renderProject(event.target.value);
+  });
+}
+
+function initGalleryControls() {
+  $("#gallery-prev").addEventListener("click", () => moveGallery(-1));
+  $("#gallery-next").addEventListener("click", () => moveGallery(1));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderPortfolioSummary();
+  initProjectNavigation();
+  initGalleryControls();
+  renderProject(PROJECTS[0].id);
+});
