@@ -30,7 +30,14 @@ const PROJECTS = [
     statusType: "active",
     description: "Weight-based shelf monitoring and inventory awareness.",
     repositoryUrl: "https://github.com/AfricasecuritySTM/Stock-GuardPro",
-    media: [],
+    media: [
+  {
+    type: "image",
+    src: "assets/images/stock-guardpro-konga-checkout.jpg",
+    alt: "Konga checkout screenshot showing Stock-GuardPro components",
+    caption: "Stock-GuardPro — Konga checkout evidence"
+  }
+],
     components: [
       {
         name: "50kg Body Load Cell Weighing Sensor",
