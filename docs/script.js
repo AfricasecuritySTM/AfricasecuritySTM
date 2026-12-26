@@ -30,10 +30,10 @@ const PROJECTS = [
     statusType: "active",
     description: "Weight-based shelf monitoring and inventory awareness.",
     repositoryUrl: "https://github.com/AfricasecuritySTM/Stock-GuardPro",
-    media: [
+     media: [
   {
     type: "image",
-    src: "assets/images/stock-guardpro-konga-checkout.jpg",
+    src: "assets/images/stock-guardpro-konga-checkout.Jpg",
     alt: "Konga checkout screenshot showing Stock-GuardPro components",
     caption: "Stock-GuardPro — Konga checkout evidence"
   }
