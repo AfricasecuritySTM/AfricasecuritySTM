@@ -85,13 +85,22 @@ const PROJECTS = [
     statusType: "planned",
     description: "A registered SSI project awaiting its problem definition and technical direction.",
     repositoryUrl: "",
-    media: [],
-    components: [ {
+    media: [ 
+      {
+    type: "image",
+    src: "assets/images/auto-speed-monitoring-plus.Jpg",
+    alt: "Konga checkout screenshot showing auto-speed-monitoring-plus mvp1 components",
+    caption: " — Konga checkout auto-speed-monitoring-plus mvp1 evidence"
+  }
+    ],
+    components: [ 
+      {
         name: "ESP-32 4MB PSRAM 2MP OV2640 cam model",
         quantity: 1,
         unitPrice: 13500,
         purchaseStatus: "pending"
-      },],
+      },
+    ],
     deliveryCharge: null,
     deliveryPaid: false,
     resourceNote: "Item for a perticuler mvp is been identified and priced from the current Konga cart. Purchase has not yet been confirmed."
