@@ -86,10 +86,15 @@ const PROJECTS = [
     description: "A registered SSI project awaiting its problem definition and technical direction.",
     repositoryUrl: "",
     media: [],
-    components: [],
+    components: [ {
+        name: "ESP-32 4MB PSRAM 2MP OV2640 cam model",
+        quantity: 1,
+        unitPrice: 13500,
+        purchaseStatus: "pending"
+      },],
     deliveryCharge: null,
     deliveryPaid: false,
-    resourceNote: "Project requirements and component list have not yet been established."
+    resourceNote: "Item for a perticuler mvp is been identified and priced from the current Konga cart. Purchase has not yet been confirmed."
   }
 ];
 
